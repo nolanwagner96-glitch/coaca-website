@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>COACA — Natural Hair Products</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root{
+  --black:#08130f;
+  --black2:#090909;
+  --white:#f7f5f0;
+  --muted:#aaa7a0;
+  --gold:#f0c77e;
+  --gold2:#ffe1ab;
+  --cranberry:#bf2944;
+  --cranberry2:#ed7185;
+  --cream:#e8d0a8;
+  --brown:#6e4225;
+  --card:rgba(255,255,255,.055);
+  --line:rgba(255,255,255,.10);
+  --shadow:0 30px 100px rgba(0,0,0,.45);
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:
+    radial-gradient(circle at 20% 0%,rgba(191,41,68,.13),transparent 30%),
+    radial-gradient(circle at 80% 10%,rgba(240,199,126,.10),transparent 28%),
+    var(--black);
+  color:var(--white);
+  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
+  transition:background 1s ease;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:9998;
+  opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button{
+  font:inherit;
+}
+
+.container{
+  width:min(1180px,calc(100% - 40px));
+  margin:auto;
+}
+
+/* =========================
+   CURSOR
+========================= */
+
+.cursor-glow{
+  width:380px;
+  height:380px;
+  position:fixed;
+  pointer-events:none;
+  z-index:0;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(240,199,126,.08),
+    transparent 65%
+  );
+  transform:translate(-50%,-50%);
+  filter:blur(15px);
+}
+
+/* =========================
+   NAV
+========================= */
+
+.nav{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  padding:18px 0;
+  background:linear-gradient(
+    to bottom,
+    rgba(5,5,5,.94),
+    transparent
+  );
+  backdrop-filter:blur(12px);
+}
+
+.nav-inner{
+  width:min(1180px,calc(100% - 40px));
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.logo{
+  font-weight:900;
+  letter-spacing:.22em;
+  font-size:20px;
+}
+
+.logo span{
+  color:var(--gold);
+}
+
+.nav-links{
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.nav-links a{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:#aaa;
+  transition:.3s ease;
+}
+
+.nav-links a:hover{
+  color:white;
+  transform:translateY(-2px);
+}
+
+.nav-button{
+  padding:11px 17px;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:100px;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  background:rgba(255,255,255,.06);
+  transition:.3s ease;
+}
+
+.nav-button:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#000;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:140px 0 90px;
+}
+
+.hero::before{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  left:-300px;
+  top:-250px;
+  background:radial-gradient(
+    circle,
+    rgba(191,41,68,.18),
+    transparent 65%
+  );
+  filter:blur(30px);
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  right:-250px;
+  bottom:-300px;
+  background:radial-gradient(
+    circle,
+    rgba(240,199,126,.14),
+    transparent 65%
+  );
+  filter:blur(30px);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+}
+
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 13px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.04);
+  border-radius:100px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#d0cdc7;
+  margin-bottom:28px;
+  animation:fadeUp .8s ease both;
+}
+
+.kicker-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  box-shadow:0 0 15px var(--gold);
+}
+
+.hero h1{
+  font-size:clamp(58px,10vw,135px);
+  line-height:.82;
+  letter-spacing:-.075em;
+  font-weight:900;
+  text-transform:uppercase;
+  animation:fadeUp 1s .1s ease both;
+}
+
+.hero h1 .outline{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,.35);
+}
+
+.hero h1 .gold{
+  color:var(--gold);
+}
+
+.hero-description{
+  max-width:610px;
+  color:#aaa;
+  line-height:1.8;
+  font-size:15px;
+  margin-top:35px;
+  animation:fadeUp 1s .2s ease both;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:35px;
+  animation:fadeUp 1s .3s ease both;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 22px;
+  border-radius:100px;
+  border:1px solid rgba(255,255,255,.15);
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:10px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.35s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  transform:translateX(-110%);
+  background:rgba(255,255,255,.15);
+  transition:.5s ease;
+}
+
+.btn:hover::before{
+  transform:translateX(0);
+}
+
+.btn span{
+  position:relative;
+  z-index:2;
+}
+
+.btn-primary{
+  background:var(--gold);
+  color:#050505;
+  border-color:var(--gold);
+}
+
+.btn-primary:hover{
+  box-shadow:0 15px 45px rgba(240,199,126,.25);
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.05);
+  color:white;
+}
+
+.btn-secondary:hover{
+  background:white;
+  color:#000;
+}
+
+/* =========================
+   ORBS
+========================= */
+
+.orb{
+  position:absolute;
+  border-radius:50%;
+  pointer-events:none;
+}
+
+.orb.one{
+  width:8px;
+  height:8px;
+  background:var(--gold);
+  left:68%;
+  top:24%;
+  box-shadow:0 0 25px var(--gold);
+  animation:floatOrb 5s infinite ease-in-out;
+}
+
+.orb.two{
+  width:5px;
+  height:5px;
+  background:var(--cranberry);
+  left:78%;
+  top:63%;
+  box-shadow:0 0 20px var(--cranberry);
+  animation:floatOrb 7s 1s infinite ease-in-out;
+}
+
+.orb.three{
+  width:4px;
+  height:4px;
+  background:#fff;
+  left:58%;
+  top:72%;
+  animation:floatOrb 6s 2s infinite ease-in-out;
+}
+
+/* =========================
+   GENERAL SECTIONS
+========================= */
+
+section{
+  position:relative;
+  z-index:2;
+}
+
+.section{
+  padding:130px 0;
+}
+
+.section-label{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin-bottom:20px;
+}
+
+.section-title{
+  font-size:clamp(42px,7vw,85px);
+  line-height:.9;
+  letter-spacing:-.055em;
+  text-transform:uppercase;
+  max-width:900px;
+}
+
+.section-title span{
+  color:var(--muted);
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:80px;
+  align-items:start;
+}
+
+.about-copy{
+  color:#aaa;
+  line-height:1.9;
+  font-size:15px;
+}
+
+.about-copy p+p{
+  margin-top:20px;
+}
+
+.values{
+  margin-top:55px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+
+.value-card{
+  min-height:190px;
+  padding:24px;
+  border:1px solid var(--line);
+  background:var(--card);
+  border-radius:24px;
+  transition:.4s ease;
+}
+
+.value-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(240,199,126,.35);
+  background:rgba(240,199,126,.05);
+}
+
+.value-number{
+  font-size:11px;
+  color:var(--gold);
+  letter-spacing:.15em;
+}
+
+.value-card h3{
+  margin-top:65px;
+  font-size:15px;
+  text-transform:uppercase;
+}
+
+.value-card p{
+  margin-top:10px;
+  color:#777;
+  font-size:11px;
+  line-height:1.6;
+}
+
+/* =========================
+   INGREDIENTS
+========================= */
+
+.ingredients-section{
+  background:
+    radial-gradient(
+      circle at 70% 30%,
+      rgba(191,41,68,.10),
+      transparent 35%
+    ),
+    linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255,255,255,.018),
+      transparent
+    );
+}
+
+.ingredients-grid{
+  margin-top:65px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+
+.ingredient{
+  padding:28px 20px;
+  min-height:190px;
+  border-radius:22px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.035);
+  transition:.4s ease;
+}
+
+.ingredient:hover{
+  transform:translateY(-8px) scale(1.015);
+  border-color:rgba(255,255,255,.2);
+  background:rgba(240,199,126,.035);
+}
+
+.ingredient-number{
+  font-size:10px;
+  color:#777;
+}
+
+.ingredient h3{
+  margin-top:65px;
+  font-size:14px;
+  text-transform:uppercase;
+}
+
+.ingredient p{
+  margin-top:10px;
+  color:#777;
+  line-height:1.6;
+  font-size:10px;
+}
+
+/* =========================
+   PRODUCT
+========================= */
+
+.product-section{
+  min-height:900px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    radial-gradient(
+      circle at 75% 50%,
+      rgba(240,199,126,.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 25% 50%,
+      rgba(191,41,68,.10),
+      transparent 35%
+    );
+}
+
+.product-section::before{
+  content:"";
+  position:absolute;
+  width:850px;
+  height:850px;
+  right:-300px;
+  top:50%;
+  transform:translateY(-50%);
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(240,199,126,.12),
+    transparent 68%
+  );
+  filter:blur(30px);
+}
+
+.product-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.product-visual{
+  min-height:580px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.product-glow{
+  position:absolute;
+  width:350px;
+  height:350px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(240,199,126,.22),
+    transparent 65%
+  );
+  filter:blur(25px);
+}
+
+.jar-wrap{
+  position:relative;
+  z-index:2;
+  animation:productFloat 5s ease-in-out infinite;
+}
+
+.jar{
+  width:310px;
+  height:215px;
+  border-radius:35px 35px 55px 55px;
+  background:
+    linear-gradient(
+      145deg,
+      #27231e,
+      #0a0a09 45%,
+      #18130f
+    );
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 10px 8px 20px rgba(255,255,255,.06),
+    inset -15px -20px 30px rgba(0,0,0,.65),
+    0 50px 90px rgba(0,0,0,.6);
+  position:relative;
+  transform:rotateX(7deg) rotateY(-12deg);
+  transition:transform .25s ease;
+}
+
+.jar::before{
+  content:"";
+  position:absolute;
+  top:-23px;
+  left:5px;
+  width:300px;
+  height:45px;
+  border-radius:50%;
+  background:linear-gradient(#28231e,#0c0b0a);
+  border:1px solid rgba(255,255,255,.14);
+}
+
+.jar::after{
+  content:"";
+  position:absolute;
+  width:85%;
+  height:30px;
+  bottom:-18px;
+  left:7.5%;
+  border-radius:50%;
+  background:rgba(0,0,0,.55);
+  filter:blur(10px);
+}
+
+.jar-label{
+  position:absolute;
+  left:32px;
+  right:32px;
+  top:45px;
+  bottom:30px;
+  border:1px solid rgba(232,208,168,.32);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(232,208,168,.18),
+      rgba(110,66,37,.16)
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  border-radius:8px;
+}
+
+.jar-brand{
+  font-size:20px;
+  font-weight:900;
+  letter-spacing:.25em;
+}
+
+.jar-product{
+  margin-top:8px;
+  font-family:"Playfair Display",serif;
+  font-size:16px;
+  letter-spacing:.12em;
+}
+
+.jar-size{
+  margin-top:16px;
+  font-size:8px;
+  letter-spacing:.25em;
+  color:#cbb996;
+}
+
+.product-copy .section-title{
+  font-size:clamp(50px,6vw,78px);
+}
+
+.subline{
+  margin-top:25px;
+  color:#bdb8b0;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.description{
+  color:#777;
+  line-height:1.8;
+  margin-top:25px;
+  max-width:500px;
+  font-size:14px;
+}
+
+.product-badges{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:28px;
+}
+
+.badge{
+  padding:9px 12px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:100px;
+  color:#aaa;
+  background:rgba(255,255,255,.035);
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+}
+
+.product-copy .btn{
+  margin-top:30px;
+}
+
+/* =========================
+   SPRAY
+========================= */
+
+.spray-section{
+  background:
+    radial-gradient(
+      circle at 25% 45%,
+      rgba(191,41,68,.12),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 50%,
+      rgba(255,154,70,.13),
+      transparent 38%
+    );
+}
+
+.spray-wrap{
+  position:relative;
+  width:330px;
+  height:560px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:sprayFloat 5.5s ease-in-out infinite;
+}
+
+.spray-glow{
+  position:absolute;
+  width:390px;
+  height:390px;
+  border-radius:50%;
+  background:radial-gradient(
+    circle,
+    rgba(255,155,69,.18),
+    transparent 65%
+  );
+  filter:blur(25px);
+}
+
+.spray-bottle{
+  width:185px;
+  height:355px;
+  border-radius:34px 34px 29px 29px;
+  position:relative;
+  z-index:2;
+  background:
+    linear-gradient(
+      110deg,
+      #292524 0%,
+      #090909 28%,
+      #030303 68%,
+      #171311 100%
+    );
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:
+    inset 12px 0 20px rgba(255,255,255,.055),
+    inset -18px -25px 30px rgba(0,0,0,.75),
+    0 45px 90px rgba(0,0,0,.65);
+  transform:rotateY(-10deg) rotateX(3deg);
+  transition:transform .25s ease;
+}
+
+.spray-bottle::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:15px;
+  width:15px;
+  height:270px;
+  border-radius:20px;
+  background:linear-gradient(
+    to bottom,
+    rgba(255,255,255,.11),
+    transparent
+  );
+}
+
+.spray-bottle::after{
+  content:"";
+  position:absolute;
+  bottom:-17px;
+  left:10%;
+  width:80%;
+  height:28px;
+  border-radius:50%;
+  background:rgba(0,0,0,.65);
+  filter:blur(10px);
+}
+
+.spray-neck{
+  position:absolute;
+  top:-47px;
+  left:61px;
+  width:64px;
+  height:54px;
+  border-radius:10px 10px 4px 4px;
+  background:linear-gradient(100deg,#242120,#080808);
+  border:1px solid rgba(255,255,255,.13);
+  z-index:3;
+}
+
+.spray-cap{
+  position:absolute;
+  top:-80px;
+  left:48px;
+  width:90px;
+  height:48px;
+  border-radius:13px 13px 7px 7px;
+  background:linear-gradient(135deg,#24201e,#070707);
+  border:1px solid rgba(255,255,255,.15);
+  z-index:4;
+}
+
+.spray-cap::before{
+  content:"";
+  position:absolute;
+  left:17px;
+  top:-8px;
+  width:55px;
+  height:12px;
+  border-radius:50%;
+  background:#141210;
+}
+
+.spray-nozzle{
+  position:absolute;
+  right:-31px;
+  top:9px;
+  width:38px;
+  height:18px;
+  border-radius:4px 9px 9px 4px;
+  background:linear-gradient(#24211e,#080808);
+  border:1px solid rgba(255,255,255,.12);
+}
+
+.spray-nozzle::after{
+  content:"";
+  position:absolute;
+  right:-3px;
+  top:4px;
+  width:7px;
+  height:8px;
+  border-radius:50%;
+  background:#020202;
+}
+
+.spray-label{
+  position:absolute;
+  left:20px;
+  right:20px;
+  top:78px;
+  height:205px;
+  border:1px solid rgba(232,208,168,.35);
+  border-radius:9px;
+  background:
+    radial-gradient(
+      circle at 70% 25%,
+      rgba(255,155,69,.18),
+      transparent 35%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(232,208,168,.17),
+      rgba(80,48,30,.18)
+    );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.spray-brand{
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:.22em;
+}
+
+.spray-product{
+  margin-top:16px;
+  font-family:"Playfair Display",serif;
+  font-size:18px;
+  line-height:1.1;
+  letter-spacing:.08em;
+}
+
+.spray-scent{
+  margin-top:13px;
+  font-size:8px;
+  color:#d4b98f;
+  letter-spacing:.18em;
+}
+
+.spray-size{
+  margin-top:19px;
+  font-size:9px;
+  letter-spacing:.25em;
+  color:#d2b98f;
+}
+
+.mist{
+  position:absolute;
+  right:20px;
+  top:190px;
+  width:120px;
+  height:130px;
+}
+
+.mist span{
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:rgba(255,255,255,.35);
+  animation:mistMove 2.8s infinite ease-out;
+}
+
+.mist span:nth-child(1){
+  left:20px;
+  top:30px;
+}
+
+.mist span:nth-child(2){
+  left:40px;
+  top:55px;
+  animation-delay:.4s;
+}
+
+.mist span:nth-child(3){
+  left:62px;
+  top:20px;
+  animation-delay:.8s;
+}
+
+.mist span:nth-child(4){
+  left:75px;
+  top:72px;
+  animation-delay:1.2s;
+}
+
+.mist span:nth-child(5){
+  left:50px;
+  top:90px;
+  animation-delay:1.6s;
+}
+
+.spray-details{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:35px;
+  max-width:540px;
+}
+
+.spray-detail{
+  padding:18px;
+  border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.035);
+  border-radius:17px;
+}
+
+.spray-detail strong{
+  display:block;
+  color:#eee;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+}
+
+.spray-detail p{
+  color:#777;
+  font-size:10px;
+  line-height:1.55;
+  margin-top:8px;
+}
+
+/* =========================
+   COMPARISON
+========================= */
+
+.compare-section{
+  padding:140px 0;
+}
+
+.compare-table{
+  margin-top:55px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  overflow:hidden;
+  background:rgba(255,255,255,.025);
+}
+
+.compare-row{
+  display:grid;
+  grid-template-columns:1.6fr 1fr 1fr;
+  border-bottom:1px solid var(--line);
+}
+
+.compare-row:last-child{
+  border-bottom:none;
+}
+
+.compare-row>div{
+  padding:20px 22px;
+  font-size:11px;
+  color:#888;
+}
+
+.compare-row>div:not(:first-child){
+  text-align:center;
+}
+
+.compare-row:first-child{
+  background:rgba(255,255,255,.055);
+}
+
+.compare-row:first-child>div{
+  color:white;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+}
+
+.compare-row:first-child>div:nth-child(2){
+  color:var(--gold);
+  font-size:14px;
+}
+
+.coaca-column{
+  background:rgba(240,199,126,.045);
+}
+
+.check{
+  color:var(--gold);
+  font-weight:900;
+  font-size:16px !important;
+}
+
+.other{
+  color:#666 !important;
+}
+
+/* =========================
+   BIG BRAND CARD
+========================= */
+
+.brand-statement{
+  margin-top:70px;
+  padding:65px 30px;
+  border-radius:32px;
+  border:1px solid rgba(240,199,126,.22);
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(240,199,126,.14),
+      transparent 55%
+    ),
+    rgba(255,255,255,.025);
+  text-align:center;
+}
+
+.brand-statement-label{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
+.brand-statement h3{
+  margin-top:18px;
+  font-size:clamp(40px,6vw,78px);
+  line-height:.9;
+  letter-spacing:-.06em;
+  text-transform:uppercase;
+}
+
+.brand-statement h3 span{
+  color:#777;
+}
+
+.brand-statement p{
+  max-width:560px;
+  margin:25px auto 0;
+  color:#777;
+  font-size:13px;
+  line-height:1.8;
+}
+
+/* =========================
+   EMAIL
+========================= */
+
+.email-section{
+  padding:110px 0;
+  text-align:center;
+}
+
+.email-card{
+  padding:70px 30px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:35px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(240,199,126,.12),
+      transparent 50%
+    ),
+    rgba(255,255,255,.03);
+  box-shadow:var(--shadow);
+}
+
+.email-card h2{
+  font-size:clamp(38px,6vw,75px);
+  letter-spacing:-.06em;
+  text-transform:uppercase;
+  line-height:.9;
+}
+
+.email-card h2 span{
+  color:#777;
+}
+
+.email-card p{
+  color:#777;
+  max-width:530px;
+  margin:25px auto 0;
+  line-height:1.8;
+  font-size:13px;
+}
+
+.email-form{
+  display:flex;
+  max-width:550px;
+  margin:35px auto 0;
+  padding:5px;
+  border:1px solid rgba(255,255,255,.12);
+  background:rgba(0,0,0,.3);
+  border-radius:100px;
+}
+
+.email-form input{
+  min-width:0;
+  flex:1;
+  border:none;
+  outline:none;
+  background:transparent;
+  color:white;
+  padding:13px 18px;
+  font-size:12px;
+}
+
+.email-form input::placeholder{
+  color:#666;
+}
+
+.email-form button{
+  border:none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+  border-top:1px solid rgba(255,255,255,.08);
+  padding:45px 0;
+}
+
+.footer-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.footer-brand{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.18em;
+}
+
+.footer-brand span{
+  color:var(--gold);
+}
+
+.footer-copy{
+  color:#555;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+}
+
+/* =========================
+   REVEAL
+========================= */
+
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  transition:
+    opacity .9s ease,
+    transform .9s ease;
+}
+
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* =========================
+   COCOA MODE
+========================= */
+
+body.cocoa-mode{
+  background:
+    radial-gradient(
+      circle at 20% 35%,
+      rgba(110,66,37,.13),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(240,199,126,.10),
+      transparent 35%
+    ),
+    #070605;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes floatOrb{
+  0%,100%{
+    transform:translateY(0) translateX(0);
+  }
+
+  50%{
+    transform:translateY(-25px) translateX(15px);
+  }
+}
+
+@keyframes productFloat{
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-16px);
+  }
+}
+
+@keyframes sprayFloat{
+  0%,100%{
+    transform:translateY(0) rotate(0deg);
+  }
+
+  50%{
+    transform:translateY(-18px) rotate(-1deg);
+  }
+}
+
+@keyframes mistMove{
+  0%{
+    opacity:0;
+    transform:translate(0,0) scale(.5);
+  }
+
+  30%{
+    opacity:.7;
+  }
+
+  100%{
+    opacity:0;
+    transform:translate(45px,-18px) scale(1.4);
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+  .nav-links{
+    display:none;
+  }
+
+  .hero{
+    padding-top:130px;
+  }
+
+  .hero h1{
+    font-size:clamp(58px,16vw,100px);
+  }
+
+  .about-grid,
+  .product-grid{
+    grid-template-columns:1fr;
+    gap:60px;
+  }
+
+  .ingredients-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .values{
+    grid-template-columns:1fr;
+  }
+
+  .product-section{
+    min-height:auto;
+    padding:110px 0;
+  }
+
+  .product-visual{
+    min-height:500px;
+  }
+
+  .product-copy{
+    text-align:center;
+  }
+
+  .description{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .product-badges{
+    justify-content:center;
+  }
+
+  .spray-details{
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .brand-statement{
+    margin-top:50px;
+  }
+
+  .compare-row{
+    grid-template-columns:1.25fr 1fr 1fr;
+  }
+
+  .compare-row>div{
+    padding:15px 9px;
+    font-size:9px;
+  }
+
+  .footer-inner{
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:560px){
+
+  .container{
+    width:min(100% - 28px,1180px);
+  }
+
+  .nav-inner{
+    width:calc(100% - 28px);
+  }
+
+  .logo{
+    font-size:17px;
+  }
+
+  .ingredients-grid{
+    grid-template-columns:1fr;
+  }
+
+  .product-visual{
+    min-height:420px;
+  }
+
+  .jar{
+    width:260px;
+    height:180px;
+  }
+
+  .jar::before{
+    width:250px;
+  }
+
+  .jar-label{
+    left:26px;
+    right:26px;
+    top:38px;
+  }
+
+  .spray-wrap{
+    transform:scale(.85);
+  }
+
+  .spray-details{
+    grid-template-columns:1fr;
+  }
+
+  .email-form{
+    flex-direction:column;
+    border-radius:20px;
+    padding:8px;
+  }
+
+  .email-form button{
+    width:100%;
+  }
+}
+
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .45;
+  background-image:
+    radial-gradient(circle at 19px 26px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 89px 142px, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 139px 62px, #fff 1px, transparent 2px),
+    radial-gradient(circle at 197px 203px, #fff 2px, transparent 3px);
+  background-size: 229px 263px;
+  animation: snowfall 21s linear infinite;
+}
+
+@keyframes snowfall {
+  to { background-position: 229px 526px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow { animation: none; }
+}
+
+
+html { scroll-padding-top: 88px; }
+
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 80% 40%, #285c43, transparent 43%),
+    radial-gradient(ellipse at 92% 90%, #63182c, transparent 48%),
+    linear-gradient(120deg, #070e0b, #102d20);
+}
+
+.hero h1 {
+  font-size: clamp(43px, 8vw, 110px);
+  line-height: .92;
+  max-width: 9ch;
+}
+
+.hero-description { color: #ded8ca; }
+.kicker { background: #651c30; color: #fff3da; }
+
+.christmas-lights {
+  position: absolute;
+  inset: 72px 0 auto;
+  display: flex;
+  justify-content: space-evenly;
+  border-top: 1px solid #648374;
+  pointer-events: none;
+}
+
+.christmas-lights span {
+  width: 8px;
+  height: 12px;
+  border-radius: 2px 2px 50% 50%;
+  color: #ffd686;
+  background: currentColor;
+  box-shadow: 0 0 14px currentColor;
+}
+
+.christmas-lights span:nth-child(3n + 2) { color: #ff647c; }
+.christmas-lights span:nth-child(3n) { color: #8ddeae; }
+
+.holiday-ornament {
+  position: absolute;
+  right: clamp(35px, 9vw, 180px);
+  top: 34%;
+  width: clamp(130px, 23vw, 330px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 33% 25%, #ffd8d495, transparent 31%),
+    repeating-linear-gradient(117deg, transparent 0 29px, #ffe1ab55 30px 32px),
+    radial-gradient(circle at 43% 33%, #cf3a57, #70162b 63%, #260812 93%);
+  box-shadow: 0 24px 65px #030604aa, inset 0 0 28px #fbc28150;
+}
+
+.holiday-ornament::before {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 11%;
+  top: -9%;
+  left: 39%;
+  border-radius: 6px 6px 2px 2px;
+  background: repeating-linear-gradient(90deg, #90643b 0 3px, #f1cd8a 4px 6px);
+}
+
+.holiday-ornament::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 100vh;
+  bottom: 109%;
+  left: 50%;
+  background: #d9b57499;
+}
+
+.hero-snow { opacity: .68; }
+
+.hero-snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 43px 102px, #f9f3e4 2px, transparent 5px),
+    radial-gradient(circle at 236px 311px, #fff 2px, transparent 6px);
+  background-size: 337px 383px;
+  animation: snowfall-close 15s linear infinite;
+}
+
+@keyframes snowfall-close {
+  to { background-position: -337px 766px; }
+}
+
+@media (max-width: 760px) {
+  .hero h1 { font-size: clamp(43px, 10vw, 78px); }
+  .holiday-ornament { right: -55px; top: 19%; opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-snow::after { animation: none; }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<!-- CURSOR -->
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+
+<!-- =========================
+     NAV
+========================= -->
+
+<nav class="nav">
+
+  <div class="nav-inner">
+
+    <a href="#" class="logo">
+      COACA<span>.</span>
+    </a>
+
+    <div class="nav-links">
+
+      <a href="#about">
+        About
+      </a>
+
+      <a href="#ingredients">
+        Ingredients
+      </a>
+
+      <a href="#clay">
+        Clay
+      </a>
+
+      <a href="#spray">
+        Sea Salt
+      </a>
+
+      <a href="#spray-ingredients">
+        Spray Ingredients
+      </a>
+
+      <a href="#compare">
+        Compare
+      </a>
+
+    </div>
+
+    <a href="#email" class="nav-button">
+      Stay Updated
+    </a>
+
+  </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+  <div class="holiday-ornament" aria-hidden="true"></div>
+  <div class="christmas-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span>
+  </div>
+  <div class="hero-snow" aria-hidden="true"></div>
+
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <div class="container">
+
+    <div class="hero-content">
+
+      <div class="kicker">
+
+        <span class="kicker-dot"></span>
+
+        CHRISTMAS AT COACA
+
+      </div>
+
+
+      <h1>GOOD HAIR.<br><span class="gold">MERRY CHRISTMAS.</span></h1>
+
+
+      <p class="hero-description">
+
+        Natural hair products made with a different mindset.
+        Simple ingredients. Strong style. A clean, modern approach
+        to everyday hair.
+
+      </p>
+
+
+      <div class="hero-actions">
+
+        <a href="#clay" class="btn btn-primary">
+          <span>
+            Explore The Clay
+          </span>
+        </a>
+
+        <a href="#spray" class="btn btn-secondary">
+          <span>
+            Explore Sea Salt
+          </span>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="section" id="about">
+
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="reveal">
+
+        <div class="section-label">
+          About COACA
+        </div>
+
+        <h2 class="section-title">
+
+          BUILT<br>
+
+          <span>
+            DIFFERENT.
+          </span>
+
+        </h2>
+
+      </div>
+
+
+      <div class="about-copy reveal">
+
+        <p>
+
+          COACA started with a simple idea:
+          hair products don't need to feel complicated.
+          We wanted something that looked good, smelled good,
+          and fit naturally into a daily routine.
+
+        </p>
+
+
+        <p>
+
+          Our products are designed around simple concepts —
+          texture, control, movement and a finish that still
+          feels like your hair.
+
+        </p>
+
+
+        <div class="values">
+
+          <div class="value-card">
+
+            <div class="value-number">
+              01
+            </div>
+
+            <h3>
+              Natural Mindset
+            </h3>
+
+            <p>
+              Thoughtful ingredients and a straightforward approach.
+            </p>
+
+          </div>
+
+
+          <div class="value-card">
+
+            <div class="value-number">
+              02
+            </div>
+
+            <h3>
+              Made To Style
+            </h3>
+
+            <p>
+              Products designed around real everyday styling.
+            </p>
+
+          </div>
+
+
+          <div class="value-card">
+
+            <div class="value-number">
+              03
+            </div>
+
+            <h3>
+              COACA Standard
+            </h3>
+
+            <p>
+              A premium experience from the product
+              to the packaging.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     CLAY INGREDIENTS
+========================= -->
+
+<section class="section ingredients-section" id="ingredients">
+
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        What's Inside The Clay
+      </div>
+
+      <h2 class="section-title">
+
+        SIMPLE<br>
+
+        <span>
+          BY DESIGN.
+        </span>
+
+      </h2>
+
+    </div>
+
+
+    <div class="ingredients-grid">
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          01
+        </div>
+
+        <h3>
+          Shea Butter
+        </h3>
+
+        <p>
+          Unrefined shea butter selected as part
+          of the clay formula.
+        </p>
+
+      </div>
+
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          02
+        </div>
+
+        <h3>
+          Jojoba Oil
+        </h3>
+
+        <p>
+          Included in the clay formula for a smooth
+          styling experience.
+        </p>
+
+      </div>
+
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          03
+        </div>
+
+        <h3>
+          Beeswax
+        </h3>
+
+        <p>
+          A traditional styling ingredient used
+          for structure and hold.
+        </p>
+
+      </div>
+
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          04
+        </div>
+
+        <h3>
+          Kaolin Clay
+        </h3>
+
+        <p>
+          The core clay ingredient behind the
+          product's textured feel.
+        </p>
+
+      </div>
+
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          05
+        </div>
+
+        <h3>
+          Arrowroot
+        </h3>
+
+        <p>
+          Part of the formula to help create
+          its styling texture.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     MEET THE CLAY
+========================= -->
+
+<section class="product-section" id="clay">
+
+  <div class="container">
+
+    <div class="product-grid">
+
+
+      <!-- CLAY PRODUCT -->
+
+      <div class="product-visual reveal">
+
+        <div class="product-glow"></div>
+
+        <div class="jar-wrap">
+
+          <div class="jar">
+
+            <div class="jar-label">
+
+              <div>
+
+                <div class="jar-brand">
+                  COACA
+                </div>
+
+                <div class="jar-product">
+                  NATURAL<br>
+                  HAIR CLAY
+                </div>
+
+                <div class="jar-size">
+                  PREMIUM STYLING CLAY
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CLAY TEXT -->
+
+      <div class="product-copy reveal">
+
+        <div class="section-label">
+          Meet The Clay
+        </div>
+
+        <h2 class="section-title">
+
+          TEXTURE.<br>
+
+          CONTROL.<br>
+
+          <span>
+            STYLE.
+          </span>
+
+        </h2>
+
+
+        <p class="subline">
+          Natural hair clay • Strong styling • Matte-inspired finish
+        </p>
+
+
+        <p class="description">
+
+          COACA Natural Hair Clay is built for everyday styling.
+          Work it through your hair to create texture, separation
+          and control while keeping your style looking natural.
+
+        </p>
+
+
+        <div class="product-badges">
+
+          <div class="badge">
+            Natural Ingredients
+          </div>
+
+          <div class="badge">
+            Matte Style
+          </div>
+
+          <div class="badge">
+            Easy To Work
+          </div>
+
+          <div class="badge">
+            COACA
+          </div>
+
+        </div>
+
+
+        <a href="#email" class="btn btn-primary">
+
+          <span>
+            Get Product Updates
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SEA SALT SPRAY
+========================= -->
+
+<section class="product-section spray-section" id="spray">
+
+  <div class="container">
+
+    <div class="product-grid">
+
+
+      <!-- SPRAY BOTTLE -->
+
+      <div class="product-visual reveal">
+
+        <div class="spray-wrap">
+
+          <div class="spray-glow"></div>
+
+
+          <div class="spray-bottle">
+
+            <div class="spray-neck"></div>
+
+
+            <div class="spray-cap">
+
+              <div class="spray-nozzle"></div>
+
+            </div>
+
+
+            <div class="spray-label">
+
+              <div>
+
+                <div class="spray-brand">
+                  COACA
+                </div>
+
+                <div class="spray-product">
+                  SEA SALT<br>
+                  SPRAY
+                </div>
+
+                <div class="spray-scent">
+                  COCONUT SCENTED
+                </div>
+
+                <div class="spray-size">
+                  5 OZ
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <!-- SPRAY MIST -->
+
+          <div class="mist">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SPRAY TEXT -->
+
+      <div class="product-copy reveal">
+
+        <div class="section-label">
+          Meet The Sea Salt Spray
+        </div>
+
+
+        <h2 class="section-title">
+
+          TEXTURE.<br>
+
+          MOVEMENT.<br>
+
+          <span>
+            LIGHT.
+          </span>
+
+        </h2>
+
+
+        <p class="subline">
+          Sea salt texture • Aloe vera • Coconut scent • 5 oz
+        </p>
+
+
+        <p class="description">
+
+          COACA Sea Salt Spray is designed for texture,
+          movement and a natural beach-inspired styling finish.
+          The lightweight spray gives you another way to style
+          your hair when you want texture without using a
+          heavier clay.
+
+        </p>
+
+
+        <div class="product-badges">
+
+          <div class="badge">
+            Sea Salt
+          </div>
+
+          <div class="badge">
+            Aloe Vera
+          </div>
+
+          <div class="badge">
+            Coconut
+          </div>
+
+          <div class="badge">
+            5 OZ
+          </div>
+
+        </div>
+
+
+        <div class="spray-details">
+
+
+          <div class="spray-detail">
+
+            <strong>
+              Sea Salt
+            </strong>
+
+            <p>
+              Helps create texture and a beach-inspired
+              styling effect.
+            </p>
+
+          </div>
+
+
+          <div class="spray-detail">
+
+            <strong>
+              Aloe Vera
+            </strong>
+
+            <p>
+              Included as part of the COACA
+              spray formula.
+            </p>
+
+          </div>
+
+
+          <div class="spray-detail">
+
+            <strong>
+              Coconut
+            </strong>
+
+            <p>
+              Coconut shavings are part of the
+              coconut-inspired formula.
+            </p>
+
+          </div>
+
+
+          <div class="spray-detail">
+
+            <strong>
+              5 OZ
+            </strong>
+
+            <p>
+              A compact size designed for
+              everyday styling.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <a href="#email" class="btn btn-primary">
+
+          <span>
+            Get Spray Updates
+          </span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     SEA SALT INGREDIENTS
+========================= -->
+
+<section class="section ingredients-section" id="spray-ingredients">
+
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        What's Inside The Spray
+      </div>
+
+      <h2 class="section-title">
+
+        MADE FOR<br>
+
+        <span>
+          TEXTURE.
+        </span>
+
+      </h2>
+
+
+      <p style="
+        max-width:620px;
+        margin-top:25px;
+        color:#888;
+        line-height:1.8;
+        font-size:14px;
+      ">
+
+        A simple formula built around texture,
+        movement and a coconut-inspired scent.
+        The COACA Sea Salt Spray is designed around
+        the ingredients that make the product what it is.
+
+      </p>
+
+    </div>
+
+
+    <div class="ingredients-grid">
+
+
+      <!-- SEA SALT -->
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          01
+        </div>
+
+        <h3>
+          Sea Salt
+        </h3>
+
+        <p>
+          The key texture ingredient in the spray,
+          helping create a beach-inspired styling effect.
+        </p>
+
+      </div>
+
+
+      <!-- WATER -->
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          02
+        </div>
+
+        <h3>
+          Water
+        </h3>
+
+        <p>
+          The liquid base of the Sea Salt Spray formula.
+        </p>
+
+      </div>
+
+
+      <!-- ALOE -->
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          03
+        </div>
+
+        <h3>
+          Aloe Vera
+        </h3>
+
+        <p>
+          Included as part of the COACA Sea Salt
+          Spray formula.
+        </p>
+
+      </div>
+
+
+      <!-- COCONUT -->
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          04
+        </div>
+
+        <h3>
+          Coconut Shavings
+        </h3>
+
+        <p>
+          Included as part of the coconut-inspired
+          product concept.
+        </p>
+
+      </div>
+
+
+      <!-- SCENT -->
+
+      <div class="ingredient reveal">
+
+        <div class="ingredient-number">
+          05
+        </div>
+
+        <h3>
+          Coconut Scent
+        </h3>
+
+        <p>
+          Gives the spray its coconut-inspired
+          scent experience.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     COACA VS OTHER BRANDS
+========================= -->
+
+<section class="compare-section" id="compare">
+
+  <div class="container">
+
+    <div class="reveal">
+
+      <div class="section-label">
+        Why COACA?
+      </div>
+
+
+      <h2 class="section-title">
+
+        COACA<br>
+
+        <span>
+          VS. THE REST.
+        </span>
+
+      </h2>
+
+
+      <p style="
+        max-width:620px;
+        margin-top:25px;
+        color:#777;
+        line-height:1.8;
+        font-size:13px;
+      ">
+
+        We're building COACA around a simple idea:
+        great styling should feel simple, look premium,
+        and actually fit into your routine.
+
+      </p>
+
+    </div>
+
+
+    <div class="compare-table reveal">
+
+
+      <!-- HEADER -->
+
+      <div class="compare-row">
+
+        <div>
+          FEATURE
+        </div>
+
+        <div class="coaca-column"
+             style="color:#f0c77e !important;">
+          COACA
+        </div>
+
+        <div>
+          OTHER BRANDS
+        </div>
+
+      </div>
+
+
+      <!-- STYLE -->
+
+      <div class="compare-row">
+
+        <div>
+          Modern Product Experience
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Varies
+        </div>
+
+      </div>
+
+
+      <!-- SIMPLE -->
+
+      <div class="compare-row">
+
+        <div>
+          Simple Product Concept
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Varies
+        </div>
+
+      </div>
+
+
+      <!-- INGREDIENT STORY -->
+
+      <div class="compare-row">
+
+        <div>
+          Clearly Presented Ingredients
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Depends On Product
+        </div>
+
+      </div>
+
+
+      <!-- SEA SALT -->
+
+      <div class="compare-row">
+
+        <div>
+          Sea Salt Texture Focus
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Depends On Product
+        </div>
+
+      </div>
+
+
+      <!-- COCONUT -->
+
+      <div class="compare-row">
+
+        <div>
+          Coconut Scent Option
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Varies
+        </div>
+
+      </div>
+
+
+      <!-- TWO PRODUCTS -->
+
+      <div class="compare-row">
+
+        <div>
+          Clay + Sea Salt Options
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          Depends On Brand
+        </div>
+
+      </div>
+
+
+      <!-- COACA BRAND -->
+
+      <div class="compare-row">
+
+        <div>
+          COACA Identity
+        </div>
+
+        <div class="coaca-column check">
+          ✓
+        </div>
+
+        <div class="other">
+          —
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- BRAND STATEMENT -->
+
+    <div class="brand-statement reveal">
+
+      <div class="brand-statement-label">
+        THE COACA STANDARD
+      </div>
+
+
+      <h3>
+
+        DON'T SETTLE<br>
+
+        <span>
+          FOR ORDINARY.
+        </span>
+
+      </h3>
+
+
+      <p>
+
+        COACA is being built to make natural hair styling
+        feel more premium, more creative and more like you.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     EMAIL
+========================= -->
+
+<section class="email-section" id="email">
+
+  <div class="container">
+
+    <div class="email-card reveal">
+
+      <div class="section-label">
+        COACA Product Updates
+      </div>
+
+
+      <h2>
+
+        BE FIRST<br>
+
+        <span>
+          TO KNOW.
+        </span>
+
+      </h2>
+
+
+      <p>
+
+        Sign up for COACA product news and seasonal updates.
+
+      </p>
+
+
+      <form class="email-form" id="emailForm">
+
+        <input
+          type="email"
+          id="emailInput"
+          placeholder="Your email address"
+          required
+        >
+
+
+        <button
+          class="btn btn-primary"
+          type="submit"
+        >
+
+          <span>
+            Join COACA
+          </span>
+
+        </button>
+
+      </form>
+
+
+      <div
+        id="formMessage"
+        style="
+          margin-top:15px;
+          color:#888;
+          font-size:11px;
+          min-height:16px;
+        "
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+
+        COACA<span>.</span>
+
+      </div>
+
+
+      <div class="footer-copy">
+
+        NATURAL HAIR PRODUCTS •
+        MADE FOR YOUR STYLE
+
+      </div>
+
+
+      <div class="footer-copy">
+
+        © 2026 COACA
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   CURSOR GLOW
+========================= */
+
+const cursorGlow =
+  document.getElementById("cursorGlow");
+
+document.addEventListener(
+  "mousemove",
+  function(e){
+
+    cursorGlow.style.left =
+      e.clientX + "px";
+
+    cursorGlow.style.top =
+      e.clientY + "px";
+
+  }
+);
+
+
+/* =========================
+   SCROLL REVEALS
+========================= */
+
+const revealObserver =
+  new IntersectionObserver(
+    function(entries){
+
+      entries.forEach(
+        function(entry){
+
+          if(entry.isIntersecting){
+
+            entry.target
+              .classList
+              .add("visible");
+
+            revealObserver
+              .unobserve(entry.target);
+
+          }
+
+        }
+      );
+
+    },
+    {
+      threshold:.12
+    }
+  );
+
+
+document
+  .querySelectorAll(".reveal")
+  .forEach(
+    function(el){
+
+      revealObserver.observe(el);
+
+    }
+  );
+
+
+/* =========================
+   PRODUCT BACKGROUND
+========================= */
+
+const productSections =
+  document.querySelectorAll(
+    ".product-section"
+  );
+
+
+const cocoaObserver =
+  new IntersectionObserver(
+    function(entries){
+
+      let visible = false;
+
+      entries.forEach(
+        function(entry){
+
+          if(entry.isIntersecting){
+            visible = true;
+          }
+
+        }
+      );
+
+
+      if(visible){
+
+        document.body
+          .classList
+          .add("cocoa-mode");
+
+      }else{
+
+        document.body
+          .classList
+          .remove("cocoa-mode");
+
+      }
+
+    },
+    {
+      threshold:.25
+    }
+  );
+
+
+productSections.forEach(
+  function(section){
+
+    cocoaObserver.observe(section);
+
+  }
+);
+
+
+/* =========================
+   SMOOTH LINKS
+========================= */
+
+document
+  .querySelectorAll(
+    'a[href^="#"]'
+  )
+  .forEach(
+    function(link){
+
+      link.addEventListener(
+        "click",
+        function(e){
+
+          const targetId =
+            this.getAttribute("href");
+
+
+          if(targetId === "#"){
+            return;
+          }
+
+
+          const target =
+            document.querySelector(
+              targetId
+            );
+
+
+          if(target){
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+              behavior:"smooth",
+              block:"start"
+            });
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================
+   EMAIL
+========================= */
+
+const emailForm =
+  document.getElementById(
+    "emailForm"
+  );
+
+const emailInput =
+  document.getElementById(
+    "emailInput"
+  );
+
+const formMessage =
+  document.getElementById(
+    "formMessage"
+  );
+
+
+emailForm.addEventListener(
+  "submit",
+  function(e){
+
+    e.preventDefault();
+
+
+    const email =
+      emailInput.value.trim();
+
+
+    if(
+      !email ||
+      !email.includes("@")
+    ){
+
+      formMessage.textContent =
+        "Please enter a valid email.";
+
+      return;
+
+    }
+
+
+    formMessage.textContent =
+      "This signup is a preview. Your email was not saved.";
+
+    emailInput.value = "";
+
+  }
+);
+
+
+/* =========================
+   MAGNETIC BUTTONS
+========================= */
+
+document
+  .querySelectorAll(".btn")
+  .forEach(
+    function(button){
+
+      button.addEventListener(
+        "mousemove",
+        function(e){
+
+          const rect =
+            button.getBoundingClientRect();
+
+
+          const x =
+            e.clientX -
+            rect.left -
+            rect.width / 2;
+
+
+          const y =
+            e.clientY -
+            rect.top -
+            rect.height / 2;
+
+
+          button.style.transform =
+            `translate(
+              ${x * .08}px,
+              ${y * .08}px
+            )`;
+
+        }
+      );
+
+
+      button.addEventListener(
+        "mouseleave",
+        function(){
+
+          button.style.transform = "";
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================
+   PRODUCT PARALLAX
+========================= */
+
+document.addEventListener(
+  "mousemove",
+  function(e){
+
+    const x =
+      e.clientX /
+      window.innerWidth -
+      .5;
+
+
+    const y =
+      e.clientY /
+      window.innerHeight -
+      .5;
+
+
+    const jar =
+      document.querySelector(".jar");
+
+
+    const spray =
+      document.querySelector(
+        ".spray-bottle"
+      );
+
+
+    if(jar){
+
+      jar.style.transform =
+        `rotateX(
+          ${7 - y * 7}deg
+        )
+        rotateY(
+          ${-12 + x * 12}deg
+        )`;
+
+    }
+
+
+    if(spray){
+
+      spray.style.transform =
+        `rotateX(
+          ${3 - y * 5}deg
+        )
+        rotateY(
+          ${-10 + x * 10}deg
+        )`;
+
+    }
+
+  }
+);
+
+
+/* =========================
+   NAV ACTIVE STATE
+========================= */
+
+const navLinks =
+  document.querySelectorAll(
+    ".nav-links a"
+  );
+
+
+const trackedSections =
+  document.querySelectorAll(
+    "#about,#ingredients,#clay,#spray,#spray-ingredients,#compare"
+  );
+
+
+const navObserver =
+  new IntersectionObserver(
+    function(entries){
+
+      entries.forEach(
+        function(entry){
+
+          if(entry.isIntersecting){
+
+            navLinks.forEach(
+              function(link){
+
+                link.style.color =
+                  "#aaa";
+
+              }
+            );
+
+
+            const active =
+              document.querySelector(
+                `.nav-links a[href="#${entry.target.id}"]`
+              );
+
+
+            if(active){
+
+              active.style.color =
+                "#fff";
+
+            }
+
+          }
+
+        }
+      );
+
+    },
+    {
+      threshold:.35
+    }
+  );
+
+
+trackedSections.forEach(
+  function(section){
+
+    navObserver.observe(section);
+
+  }
+);
+
+</script>
+
+</body>
+</html>
